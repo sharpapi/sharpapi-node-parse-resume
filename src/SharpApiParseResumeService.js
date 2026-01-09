@@ -5,6 +5,15 @@ const { SharpApiCoreService, SharpApiJobTypeEnum } = require('@sharpapi/sharpapi
  */
 class SharpApiParseResumeService extends SharpApiCoreService {
   /**
+   * Creates a new SharpApiParseResumeService instance
+   * @param {string} apiKey - Your SharpAPI API key
+   * @param {string} [apiBaseUrl='https://sharpapi.com/api/v1'] - API base URL
+   */
+  constructor(apiKey, apiBaseUrl = 'https://sharpapi.com/api/v1') {
+    super(apiKey, apiBaseUrl, '@sharpapi/sharpapi-node-parse-resume/1.0.1');
+  }
+
+  /**
    * Parses a resume (CV) file from multiple formats (PDF/DOC/DOCX/TXT/RTF)
    * and returns an extensive JSON object of data points.
    *
