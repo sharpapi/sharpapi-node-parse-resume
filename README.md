@@ -7,7 +7,11 @@
 [![npm version](https://img.shields.io/npm/v/@sharpapi/sharpapi-node-parse-resume.svg)](https://www.npmjs.com/package/@sharpapi/sharpapi-node-parse-resume)
 [![License](https://img.shields.io/npm/l/@sharpapi/sharpapi-node-parse-resume.svg)](https://github.com/sharpapi/sharpapi-node-client/blob/master/LICENSE.md)
 
-**SharpAPI Resume Parser** extracts structured information from resume files (PDF/DOC/DOCX/TXT/RTF). Automates candidate data extraction for ATS systems and recruitment workflows.
+**SharpAPI Resume Parser** extracts structured information from resume files. Automates candidate data extraction for ATS systems and recruitment workflows.
+
+Supported resume files - **11 file formats**: **DOC, DOCX, TXT, RTF, PDF, JPG, JPEG, JPE, PNG, TIFF, TIF**
+
+And yes - it handles those **flattened PDFs** where the entire resume is just images instead of text.
 
 ---
 
