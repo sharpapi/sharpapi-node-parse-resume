@@ -5,7 +5,7 @@
 ## 📄 Extract structured data from resumes — powered by SharpAPI AI.
 
 [![npm version](https://img.shields.io/npm/v/@sharpapi/sharpapi-node-parse-resume.svg)](https://www.npmjs.com/package/@sharpapi/sharpapi-node-parse-resume)
-[![License](https://img.shields.io/npm/l/@sharpapi/sharpapi-node-parse-resume.svg)](https://github.com/sharpapi/sharpapi-node-client/blob/master/LICENSE.md)
+[![License](https://img.shields.io/npm/l/@sharpapi/sharpapi-node-parse-resume.svg)](LICENSE)
 
 **SharpAPI Resume Parser** extracts structured information from resume files. Automates candidate data extraction for ATS systems and recruitment workflows.
 
@@ -24,8 +24,9 @@ And yes - it handles those **flattened PDFs** where the entire resume is just im
 5. [Examples](#examples)
 6. [Use Cases](#use-cases)
 7. [API Endpoint](#api-endpoint)
-8. [Related Packages](#related-packages)
-9. [License](#license)
+8. [Error Handling](#error-handling)
+9. [Related Packages](#related-packages)
+10. [License](#license)
 
 ---
 
@@ -84,6 +85,8 @@ parseResume();
 
 ### Methods
 
+**`parseResume(filePath, language = null)`**: `filePath` is the path to a resume file (formats above, max 100 MB); `language` is the optional output language.
+
 This service accepts file uploads. Please refer to the [Postman Documentation](https://documenter.getpostman.com/view/31106842/2sBXVeGsaE) for detailed parameter specifications.
 
 ### Response Format
@@ -102,8 +105,7 @@ const { SharpApiParseResumeService } = require('@sharpapi/sharpapi-node-parse-re
 const service = new SharpApiParseResumeService(process.env.SHARP_API_KEY);
 
 // Customize polling behavior if needed
-service.setApiJobStatusPollingInterval(10);  // Poll every 10 seconds
-service.setApiJobStatusPollingWait(180);     // Wait up to 3 minutes
+service.apiJobStatusPollingWait = 180; // Wait up to 3 minutes (seconds)
 
 // Use the service
 // ... (implementation depends on specific service)
@@ -134,6 +136,12 @@ For detailed API specifications, refer to:
 
 ---
 
+## Error Handling
+
+API errors throw `SharpApiError` (from `@sharpapi/sharpapi-node-core`) with `statusCode` and `message`; a 402 (quota too low) also has `estimatedWords` and `remainingWords`. `fetchResults()` resolves for failed jobs too, so check `job.getStatus()`; it throws a 408 when polling times out.
+
+---
+
 ## Related Packages
 
 - [@sharpapi/sharpapi-node-resume-job-match-score](https://www.npmjs.com/package/@sharpapi/sharpapi-node-resume-job-match-score)
@@ -144,14 +152,14 @@ For detailed API specifications, refer to:
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
 ## Support
 
 - **Documentation**: [SharpAPI.com Documentation](https://sharpapi.com/documentation)
-- **Issues**: [GitHub Issues](https://github.com/sharpapi/sharpapi-node-client/issues)
+- **Issues**: [GitHub Issues](https://github.com/sharpapi/sharpapi-node-parse-resume/issues)
 - **Email**: contact@sharpapi.com
 
 ---

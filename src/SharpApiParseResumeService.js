@@ -1,4 +1,5 @@
-const { SharpApiCoreService, SharpApiJobTypeEnum } = require('@sharpapi/sharpapi-node-core');
+const { SharpApiCoreService } = require('@sharpapi/sharpapi-node-core');
+const { name, version } = require('../package.json');
 
 /**
  * Service for parsing resumes using SharpAPI.com
@@ -10,7 +11,7 @@ class SharpApiParseResumeService extends SharpApiCoreService {
    * @param {string} [apiBaseUrl='https://sharpapi.com/api/v1'] - API base URL
    */
   constructor(apiKey, apiBaseUrl = 'https://sharpapi.com/api/v1') {
-    super(apiKey, apiBaseUrl, '@sharpapi/sharpapi-node-parse-resume/1.0.1');
+    super(apiKey, apiBaseUrl, `${name}/${version}`);
   }
 
   /**
@@ -28,7 +29,7 @@ class SharpApiParseResumeService extends SharpApiCoreService {
     if (language) {
       data.language = language;
     }
-    const response = await this.makeRequest('POST', SharpApiJobTypeEnum.HR_PARSE_RESUME.url, data, filePath);
+    const response = await this.makeRequest('POST', '/hr/parse_resume', data, filePath);
     return this.parseStatusUrl(response);
   }
 }
