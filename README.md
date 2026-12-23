@@ -9,6 +9,8 @@
 
 **SharpAPI Resume Parser** extracts structured information from resume files. Automates candidate data extraction for ATS systems and recruitment workflows.
 
+Learn more about the [Resume/CV Parsing API](https://sharpapi.com/en/catalog/ai/hr-tech/resume-cv-parsing) on SharpAPI.com.
+
 Supported resume files - **11 file formats**: **DOC, DOCX, TXT, RTF, PDF, JPG, JPEG, JPE, PNG, TIFF, TIF**
 
 And yes - it handles those **flattened PDFs** where the entire resume is just images instead of text.
@@ -147,6 +149,12 @@ API errors throw `SharpApiError` (from `@sharpapi/sharpapi-node-core`) with `sta
 - [@sharpapi/sharpapi-node-resume-job-match-score](https://www.npmjs.com/package/@sharpapi/sharpapi-node-resume-job-match-score)
 - [@sharpapi/sharpapi-node-job-description](https://www.npmjs.com/package/@sharpapi/sharpapi-node-job-description)
 - [@sharpapi/sharpapi-node-related-skills](https://www.npmjs.com/package/@sharpapi/sharpapi-node-related-skills)
+
+Related APIs on SharpAPI.com:
+
+- [Resume/CV Job Match Score API](https://sharpapi.com/en/catalog/ai/hr-tech/resume-cv-job-match-score)
+- [Related Skills Generator API](https://sharpapi.com/en/catalog/ai/hr-tech/related-skills-generator)
+- [Job Description Generator API](https://sharpapi.com/en/catalog/ai/hr-tech/job-description-generator)
 
 ---
 
